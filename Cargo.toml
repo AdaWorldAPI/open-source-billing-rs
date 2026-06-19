@@ -1,0 +1,16 @@
+[package]
+name = "open-source-billing"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.80"
+description = "Rust port of AdaWorldAPI/open-source-billing (Ruby/Rails). AR-shape retrofit consumer of the OGAR canonical ERP ontology."
+license = "GPL-3.0"
+repository = "https://github.com/AdaWorldAPI/open-source-billing-rs"
+
+# Seed is std-only by design — it MUST compile anywhere without a network
+# or a heavy dependency tree. Money is a minor-unit i64 newtype (no float
+# drift); timestamps are ISO-8601 strings. The migration to
+# sea-orm + chrono + rust_decimal (mirroring woa-rs RFC-009 "storage f64,
+# DTO Decimal") is the next phase, gated behind a feature flag once the
+# MySQL connector lands.
+[dependencies]
